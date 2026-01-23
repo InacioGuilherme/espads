@@ -1,166 +1,134 @@
 "use client";
-
-import { useEffect, useState } from "react";
-import "./videostage.css";
-
-const WISTIA_ID = "pvnmrbn5a5";
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import "./home.css";
 
 export default function Home() {
-  const [progress, setProgress] = useState(0);
-  const [stepIndex, setStepIndex] = useState(0);
-  const [finished, setFinished] = useState(false);
+  const router = useRouter();
+  const [numero, setNumero] = useState("");
+  const [touched, setTouched] = useState(false);
 
-  const steps = [
-    "Verificando servidores privados...",
-    "Estabelecendo conexão segura...",
-    "Analisando dados encontrados...",
-    "Sincronizando informações do WhatsApp...",
-    "Processando teste",
-  ];
+  const handleChange = (e) => {
+    // Apenas números – celular BR (11 dígitos)
+    const soNumeros = e.target.value.replace(/\D/g, "").slice(0, 11);
+    setNumero(soNumeros);
+  };
 
-  // 🇧🇷 WhatsApp fixo
-  const whatsappURL =
-    "https://wa.me/5527981091800?text=Quero%20realizar%20o%20teste%20do%20software";
+const formatTelefone = (value) => {
+  const nums = value.replace(/\D/g, "");
+  
+  if (nums.length <= 2) return nums; // só DDD parcial
+  
+  const ddd = nums.slice(0, 2);
+  const resto = nums.slice(2);
+  
+  if (resto.length <= 4) {
+    // até os primeiros 4 dígitos
+    return `(${ddd}) ${resto}`;
+  }
+  
+  if (resto.length <= 8) {
+    // padrão fixo (8 dígitos no total)
+    const part1 = resto.slice(0, 4);
+    const part2 = resto.slice(4);
+    return `(${ddd}) ${part1}-${part2}`;
+  }
+  
+  // móvel (9 dígitos)
+  const part1 = resto.slice(0, 5);
+  const part2 = resto.slice(5, 9);
+  return `(${ddd}) ${part1}-${part2}`;
+};
 
-  // Simulação de progresso
-  useEffect(() => {
-    let current = 0;
-    const totalTime = 100_000; // 100s
-    const tick = Math.max(20, Math.floor(totalTime / 100));
-    let mounted = true;
 
-    const timer = setInterval(() => {
-      if (!mounted) return;
+  const formatComTraco = (value) => {
+  if (value.length <= 4) return value;
 
-      current = Math.min(100, current + 1);
-      setProgress(current);
+  const prefixo = value.slice(0, value.length - 4);
+  const sufixo = value.slice(-4);
 
-      const newIndex = Math.floor((current / 100) * steps.length);
-      setStepIndex((prev) =>
-        newIndex < steps.length ? newIndex : prev
-      );
+  return `${prefixo}-${sufixo}`;
+};
 
-      if (current >= 100) {
-        clearInterval(timer);
-        setFinished(true);
-      }
-    }, tick);
 
-    return () => {
-      mounted = false;
-      clearInterval(timer);
-    };
-  }, [steps.length]);
+  const isValid = numero.length === 11;
 
-  // Player Wistia
-  useEffect(() => {
-    if (typeof document === "undefined") return;
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    setTouched(true);
+    if (!isValid) return;
 
-    if (!document.getElementById("wistia-player-lib")) {
-      const s1 = document.createElement("script");
-      s1.src = "https://fast.wistia.com/player.js";
-      s1.async = true;
-      s1.id = "wistia-player-lib";
-      document.body.appendChild(s1);
-
-      const s2 = document.createElement("script");
-      s2.src = `https://fast.wistia.com/embed/${WISTIA_ID}.js`;
-      s2.async = true;
-      s2.type = "module";
-      s2.id = "wistia-embed-lib";
-      document.body.appendChild(s2);
-    }
-  }, []);
+    router.push(`/VideoStage?numero=${numero}`);
+  };
 
   return (
-    <div className="vs-container-lg">
-      <div className="vs-card-lg">
-        <h2 className="vs-title-lg">
-          TESTE SOFTWARE ESPIÃO EM ANDAMENTO
-        </h2>
-
-        <div className="vs-video-wrap-lg">
-          <style>{`
-            wistia-player[media-id='${WISTIA_ID}']:not(:defined) {
-              background: center / cover no-repeat
-                url('https://fast.wistia.com/embed/medias/${WISTIA_ID}/swatch');
-              display: block;
-              padding-top: 125%;
-              border-radius: 14px;
-            }
-          `}</style>
-
-          <wistia-player
-            media-id={WISTIA_ID}
-            aspect="1.7777777777777777"
-            style={{ width: "100%", height: "100%" }}
-          />
+    <div className="container">
+      <div className="card">
+        <div className="alert-limited">
+          ⚠️ Restam apenas 6 acessos disponíveis hoje
         </div>
 
-        <div className="vs-profile-card-lg">
-          <div className="vs-profile-phone">
-            Gerando seu teste do software...
-          </div>
-          <div className="vs-profile-status">
-            <span className="vs-green-dot" />
-            {progress < 100
-              ? "Gerando..."
-              : "Teste disponível!"}
-          </div>
+        <img
+          src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg"
+          alt="WhatsApp"
+          className="logo"
+        />
+
+        <h1>Sistema de Análise Privada</h1>
+
+        <div className="step">
+          <h3>Passo 1</h3>
+          <p>Informe o número que deseja analisar.</p>
         </div>
 
-        <div className="vs-progress-area-lg">
-          <div className="vs-progress-bar-lg">
-            <div
-              className="vs-progress-fill-lg"
-              style={{ width: `${progress}%` }}
-            />
-          </div>
-          <div className="vs-progress-text-lg">
-            {Math.round(progress)}%
-          </div>
+        <div className="step">
+          <h3>Passo 2</h3>
+          <p>Realizamos a análise das informações vinculadas.</p>
         </div>
 
-        {finished && (
-          <div className="vs-actions-lg">
-            <a
-              className="vs-access-btn-big pulse"
-              href={whatsappURL}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Liberar teste agora
-            </a>
-          </div>
-        )}
+        <div className="step">
+          <h3>Passo 3</h3>
+          <p>Acesse o resultado de forma confidencial e segura.</p>
+        </div>
 
-        <div className="vs-status-box-lg">
-          {steps.map((text, i) => (
-            <div
-              key={i}
-              className={`vs-step-lg ${
-                i < stepIndex
-                  ? "done"
-                  : i === stepIndex
-                  ? "active"
-                  : "pending"
-              }`}
-            >
-              <span className="vs-step-icon-lg">
-                {i < stepIndex ? "✅" : i === stepIndex ? "🔄" : "⏳"}
-              </span>
-              <div className="vs-step-text-lg">{text}</div>
+        <form className="input-box" onSubmit={handleSubmit}>
+          <label htmlFor="numero">
+            Informe o número do seu parceiro(a)
+          </label>
+
+          <div className="input-group">
+            <span className="ddi">+55</span>
+<input
+  type="text"
+  id="numero"
+  inputMode="numeric"
+  placeholder="(11) 91234-5678"
+  value={formatTelefone(numero)}
+  onChange={handleChange}
+/>
+
+          </div>
+
+          {touched && !isValid && (
+            <div className="error">
+              ⚠️ Informe um número válido com DDD (11 dígitos).
             </div>
-          ))}
-        </div>
+          )}
 
-        <footer className="vs-footer">
-          <div className="vs-footer-email">
-            📧 Suporte técnico por e-mail
-          </div>
-          <div className="vs-footer-copy">
-            © 2025 Proteja Sua Relação. Todos os direitos reservados.
-          </div>
+          <button
+            type="submit"
+            className={`reveal-btn ${isValid ? "active" : ""}`}
+            disabled={!isValid}
+          >
+            Iniciar análise
+          </button>
+        </form>
+
+        <footer>
+          <p>© 2025 WhatsApp Monitoramento — Todos os direitos reservados</p>
+          <p className="mini-footer">
+            Política de Privacidade · Termos de Uso · Suporte Técnico
+          </p>
         </footer>
       </div>
     </div>
