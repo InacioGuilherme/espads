@@ -86,15 +86,16 @@ export default function Step3Client() {
           </p>
 
           <div className="map-wrapper">
-            <iframe
-              className="map-iframe"
-              loading="lazy"
-              allowFullScreen
-              referrerPolicy="no-referrer-when-downgrade"
-              src={`https://www.google.com/maps/embed/v1/place?key=SUA_KEY_AQUI&q=${encodeURIComponent(
-                `Motel ${city}`
-              )}`}
-            />
+<iframe
+  className="map-iframe"
+  loading="lazy"
+  allowFullScreen
+  referrerPolicy="no-referrer-when-downgrade"
+  src={`https://www.google.com/maps/embed/v1/place?key=AIzaSyAZnW7kz1R4UiARrZLtiiS7dHE9M2VmJBE&q=${encodeURIComponent(
+    `Motel ${city}`
+  )}`}
+/>
+
           </div>
 
           <button className="cta secondary">🔒 Ver histórico completo</button>
