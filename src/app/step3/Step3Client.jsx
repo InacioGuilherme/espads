@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import "./step3.css";
 
 import f1 from "../assets/f1.png";
@@ -26,6 +27,19 @@ export default function Step3Client() {
   useEffect(() => {
     setMounted(true);
   }, []);
+
+  const router = useRouter();
+
+const CHECKOUT_URL =
+  "https://plum-oyster-854808.hostingersite.com";
+
+const goToCheckout = () => {
+  const params = new URLSearchParams();
+  if (numero) params.set("numero", numero);
+
+  window.location.href = `${CHECKOUT_URL}?${params.toString()}`;
+};
+
 
   // 🔹 busca localização (client only)
   useEffect(() => {
@@ -120,7 +134,9 @@ export default function Step3Client() {
             )}
           </div>
 
-          <button className="cta secondary">🔒 Ver histórico completo</button>
+          <button className="cta secondary" onClick={goToCheckout}>
+  🔒 Ver histórico completo
+</button>
         </section>
 
         {/* MÍDIA */}
@@ -132,7 +148,10 @@ export default function Step3Client() {
             <strong className="alert">267 fotos apagadas</strong>.
           </p>
 
-          <button className="cta">🔒 Desbloquear fotos completas</button>
+          <button className="cta" onClick={goToCheckout}>
+  🔒 Desbloquear fotos completas
+</button>
+
 
           <div className="media-grid">
             {[f1, f2, f3, f4].map((img, i) => (
@@ -164,9 +183,10 @@ export default function Step3Client() {
             </div>
 
             <footer className="popup-footer">
-              <button className="cta big">
-                🔓 Desbloquear conversa completa
-              </button>
+<button className="cta big" onClick={goToCheckout}>
+  🔓 Desbloquear conversa completa
+</button>
+
             </footer>
           </div>
         </div>
