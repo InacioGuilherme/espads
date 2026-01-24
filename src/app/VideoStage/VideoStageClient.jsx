@@ -138,33 +138,6 @@ export default function VideoStageClient() {
           🔓 Acessar relatório completo
         </button>
 
-        {/* COMMENTS */}
-        <section className="vs-comments" ref={commentsRef}>
-          <h4>Atividade recente verificada</h4>
-
-          {comments.map((c, i) => (
-            <div key={i} className="comment-row">
-              <img src={c.avatar} alt={c.name} />
-              <div className="comment-box">
-                <div className="comment-top">
-                  <strong>{c.name}</strong>
-                  <span>{c.time}</span>
-                </div>
-                <p>{c.text}</p>
-              </div>
-            </div>
-          ))}
-        </section>
-
-        {/* BOTÃO FINAL — MESMO COMPONENTE */}
-        <button
-          className={`cta-primary ${progress === 100 ? "active" : ""}`}
-          disabled={progress !== 100}
-          onClick={goToReport}
-        >
-          🔓 Acessar relatório completo
-        </button>
-
       </div>
     </div>
   );

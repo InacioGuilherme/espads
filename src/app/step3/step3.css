@@ -11,18 +11,40 @@
   font-family: system-ui, -apple-system, BlinkMacSystemFont;
 }
 
+/* ================================
+   CONTAINER PRINCIPAL (FIX DEFINITIVO)
+================================ */
+.container {
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 16px;
+  width: 100%;
+
+  /* 🔥 FIX CRÍTICO */
+  display: block;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* garante que nada herde grid/flex estranho */
+.container > * {
+  width: 100%;
+  max-width: 100%;
+}
+
 body {
   background: var(--bg);
   margin: 0;
 }
 
-/* HEADER */
+/* ================================
+   HEADER
+================================ */
 .header {
   background: var(--green);
   color: #ffffff;
   padding: 20px 20px;
   border-radius: 0 0 22px 22px;
-  align-items: center;
   text-align: center;
 }
 
@@ -36,20 +58,19 @@ body {
   opacity: 0.95;
 }
 
-/* CONTAINER */
-.container {
-  padding: 16px;
-  max-width: 430px;
-  margin: auto;
-}
-
-/* CARD */
+/* ================================
+   CARD (FIXADO EM COLUNA)
+================================ */
 .card {
   background: #fff;
   border-radius: 20px;
   padding: 18px;
   margin-bottom: 20px;
   box-shadow: 0 6px 18px rgba(0,0,0,.06);
+
+  /* 🔥 FIX CRÍTICO */
+  display: block;
+  width: 100%;
 }
 
 .card h2 {
@@ -72,7 +93,13 @@ small {
   color: #777;
 }
 
-/* LISTA DE CONVERSAS */
+/* ================================
+   LISTA DE CONVERSAS
+================================ */
+.conversation-list {
+  display: block;
+}
+
 .conversation-list button {
   width: 100%;
   border: 1px solid #eee;
@@ -80,6 +107,7 @@ small {
   padding: 16px;
   margin-top: 14px;
   background: #fff;
+
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -106,25 +134,9 @@ small {
   color: #aaa;
 }
 
-
-
-/* LOCALIZAÇÃO */
-.location-card {
-  padding: 20px 18px;
-}
-
-/* TÍTULO */
-.location-card h2 {
-  font-size: 16px;
-  font-weight: 700;
-  color: #0f9d58; /* verde discreto, não chamativo */
-  margin-bottom: 8px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-/* TEXTO PRINCIPAL (cidade) */
+/* ================================
+   LOCALIZAÇÃO
+================================ */
 .location-text {
   font-size: 16px;
   font-weight: 500;
@@ -137,14 +149,6 @@ small {
   font-weight: 700;
 }
 
-/* TEXTO SECUNDÁRIO (técnico) */
-.location-sub {
-  font-size: 13px;
-  color: #6b6b6b;
-  margin-bottom: 14px;
-}
-
-/* MAPA */
 .map-wrapper {
   width: 100%;
   height: 220px;
@@ -161,18 +165,9 @@ small {
   border: none;
 }
 
-/* BOTÃO */
-.location-card .cta {
-  width: 100%;
-  padding: 14px;
-  font-size: 14px;
-  font-weight: 600;
-  border-radius: 28px;
-}
-
-
-
-
+/* ================================
+   MEDIA GRID (JÁ ESTAVA OK)
+================================ */
 .media-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -193,7 +188,7 @@ small {
   height: 100%;
   object-fit: cover;
   filter: blur(8px);
-  transform: scale(1.15); /* evita borda clara */
+  transform: scale(1.15);
 }
 
 .media-overlay {
@@ -215,9 +210,9 @@ small {
   margin-top: 4px;
 }
 
-
-
-/* CTA */
+/* ================================
+   CTA
+================================ */
 .cta {
   width: 100%;
   margin-top: 16px;
@@ -234,16 +229,9 @@ small {
   font-size: 15px;
 }
 
-/* CTA FIXO */
-.floating-cta {
-  position: fixed;
-  bottom: 14px;
-  left: 0;
-  width: 100%;
-  padding: 0 16px;
-}
-
-/* OVERLAY */
+/* ================================
+   OVERLAY / POPUP
+================================ */
 .overlay {
   position: fixed;
   inset: 0;
@@ -251,18 +239,14 @@ small {
   display: flex;
   align-items: center;
   justify-content: center;
+  z-index: 999;
 }
 
-/* POPUP */
 .popup {
   width: 94%;
   background: #fff;
   border-radius: 22px;
   overflow: hidden;
-}
-
-.popup.large {
-  max-width: 420px;
 }
 
 .popup-header {
@@ -274,13 +258,6 @@ small {
   align-items: center;
 }
 
-.popup-header small {
-  display: block;
-  font-size: 12px;
-  opacity: 0.85;
-}
-
-/* CHAT */
 .chat {
   padding: 18px;
   min-height: 280px;
@@ -309,14 +286,7 @@ small {
   margin-left: auto;
 }
 
-/* FOOTER POPUP */
 .popup-footer {
   padding: 18px;
   text-align: center;
-}
-
-.popup-footer p {
-  font-size: 13px;
-  color: #555;
-  margin-bottom: 12px;
 }

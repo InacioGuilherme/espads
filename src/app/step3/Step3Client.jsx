@@ -11,6 +11,8 @@ import f4 from "../assets/f4.png";
 
 export default function Step3Client() {
   const [popupOpen, setPopupOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
+  const [city, setCity] = useState("");
 
   const searchParams = useSearchParams();
   const numero = searchParams.get("numero") || "";
@@ -20,8 +22,12 @@ export default function Step3Client() {
 
   const maskPhone = (ddd) => `+55 (${ddd}) 9 ****-****`;
 
-  const [city, setCity] = useState("");
+  // 🔹 garante que só renderiza depois do mount (resolve bug visual)
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
+  // 🔹 busca localização (client only)
   useEffect(() => {
     async function fetchLocation() {
       try {
@@ -39,6 +45,21 @@ export default function Step3Client() {
 
     fetchLocation();
   }, []);
+
+  // 🔒 evita render quebrado na navegação Step2 → Step3
+  if (!mounted) {
+    return (
+      <>
+        <header className="header">
+          <h1>RELATÓRIO PRIVADO • ACESSO RESTRITO</h1>
+        </header>
+
+        <main className="step3-root">
+          <div style={{ height: 500 }} />
+        </main>
+      </>
+    );
+  }
 
   return (
     <>
@@ -82,20 +103,21 @@ export default function Step3Client() {
 
           <p className="location-text">
             Atividade recente identificada em ponto de hospedagem em{" "}
-            <strong>{city}</strong>.
+            <strong>{city || "sua região"}</strong>.
           </p>
 
           <div className="map-wrapper">
-<iframe
-  className="map-iframe"
-  loading="lazy"
-  allowFullScreen
-  referrerPolicy="no-referrer-when-downgrade"
-  src={`https://www.google.com/maps/embed/v1/place?key=AIzaSyAZnW7kz1R4UiARrZLtiiS7dHE9M2VmJBE&q=${encodeURIComponent(
-    `Motel ${city}`
-  )}`}
-/>
-
+            {city && (
+              <iframe
+                className="map-iframe"
+                loading="lazy"
+                allowFullScreen
+                referrerPolicy="no-referrer-when-downgrade"
+                src={`https://www.google.com/maps/embed/v1/place?key=AIzaSyAZnW7kz1R4UiARrZLtiiS7dHE9M2VmJBE&q=${encodeURIComponent(
+                  `Motel ${city}`
+                )}`}
+              />
+            )}
           </div>
 
           <button className="cta secondary">🔒 Ver histórico completo</button>
