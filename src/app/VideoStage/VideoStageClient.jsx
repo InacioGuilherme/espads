@@ -120,6 +120,15 @@ export default function VideoStageClient() {
           </div>
         </section>
 
+                {/* BOTÃO DO MEIO — CLONE DO FINAL */}
+        <button
+          className={`cta-primary ${progress === 100 ? "active" : ""}`}
+          disabled={progress !== 100}
+          onClick={goToReport}
+        >
+          🔓 Acessar relatório completo
+        </button>
+
         {/* STEPS */}
         <section className="vs-steps">
           {steps.map((s, i) => (
@@ -129,13 +138,13 @@ export default function VideoStageClient() {
           ))}
         </section>
 
-        {/* BOTÃO DO MEIO — CLONE DO FINAL */}
+                        {/* BOTÃO DO MEIO — CLONE DO FINAL */}
         <button
           className={`cta-primary ${progress === 100 ? "active" : ""}`}
           disabled={progress !== 100}
           onClick={goToReport}
         >
-          🔓 Acessar relatório completo
+          🔓 Visualizar conversas
         </button>
 
       </div>
