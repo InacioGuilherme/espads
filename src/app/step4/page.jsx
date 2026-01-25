@@ -1,7 +1,10 @@
 'use client'; // ADICIONE ESTA LINHA PARA RESOLVER O BUG
-
+import { useEffect } from 'react';
+import * as fbq from '../lib/fpixel';
 import Step4Client from './Step4Client';
 import './step4.css';
+
+
 
 // Remova o export const metadata se estiver usando 'use client'
 // export const metadata = {
@@ -10,6 +13,9 @@ import './step4.css';
 // };
 
 export default function Step4() {
+  useEffect(() => {
+  fbq.event('ViewContent');
+}, []);
   return (
     <div className="step4-page-root"> {/* Mudei a classe principal */}
       <div className="step4-page-wrapper">
