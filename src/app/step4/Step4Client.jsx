@@ -23,7 +23,6 @@ export default function Step4Client({ isSecondary = false }) {
   const seconds = timeLeft % 60;
 
   useEffect(() => {
-    // Atualizar timer do header
     const minutesEl = document.getElementById('minutes');
     const secondsEl = document.getElementById('seconds');
     
@@ -33,22 +32,15 @@ export default function Step4Client({ isSecondary = false }) {
     }
   }, [minutes, seconds]);
 
-  const handleClick = (e) => {
-    e.preventDefault();
-    // Adicione sua lógica de redirecionamento aqui
-    window.location.href = 'https://seu-link-de-pagamento.com';
-  };
-
   return (
-    <div className="cta-container">
+    <div className="step4-cta-container">
       <a 
-        href="https://seu-link-de-pagamento.com" 
-        className={`cta-button ${isSecondary ? 'secondary' : ''}`}
-        onClick={handleClick}
+        href="https://plum-oyster-854808.hostingersite.com/" 
+        className={`step4-cta-button ${isSecondary ? 'step4-secondary' : ''}`}
       >
-        {isSecondary ? 'SIM, QUERO ACESSO AGORA - US$ 5,00' : '✅ LIBERAR ACESSO COMPLETO'}
+        {isSecondary ? 'SIM, QUERO ACESSO AGORA - R$ 19,90' : 'LIBERAR ACESSO COMPLETO - R$ 19,90'}
       </a>
-      <p className="cta-subtext">
+      <p className="step4-cta-subtext">
         <span>✓</span> Acesso imediato após pagamento
         <span> • </span>
         <span>✓</span> Garantia de satisfação

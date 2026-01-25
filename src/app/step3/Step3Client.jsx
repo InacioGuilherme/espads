@@ -33,11 +33,11 @@ export default function Step3Client() {
 const CHECKOUT_URL =
   "https://plum-oyster-854808.hostingersite.com";
 
-const goToCheckout = () => {
+const goToStep4 = () => {
   const params = new URLSearchParams();
   if (numero) params.set("numero", numero);
 
-  window.location.href = `${CHECKOUT_URL}?${params.toString()}`;
+  router.push(`/step4?${params.toString()}`);
 };
 
 
@@ -134,7 +134,7 @@ const goToCheckout = () => {
             )}
           </div>
 
-          <button className="cta secondary" onClick={goToCheckout}>
+          <button className="cta secondary" onClick={goToStep4}>
   🔒 Ver histórico completo
 </button>
         </section>
@@ -148,7 +148,7 @@ const goToCheckout = () => {
             <strong className="alert">267 fotos apagadas</strong>.
           </p>
 
-          <button className="cta" onClick={goToCheckout}>
+          <button className="cta" onClick={goToStep4}>
   🔒 Desbloquear fotos completas
 </button>
 
