@@ -183,7 +183,7 @@ const goToStep4 = () => {
             </div>
 
             <footer className="popup-footer">
-<button className="cta big" onClick={goToCheckout}>
+<button className="cta big" onClick={goToStep4}>
   🔓 Desbloquear conversa completa
 </button>
 
