@@ -1,5 +1,6 @@
 'use client'; // ADICIONE ESTA LINHA PARA RESOLVER O BUG
 import { useEffect } from 'react';
+import { useRef } from 'react';
 import * as fbq from '../lib/fpixel';
 import Step4Client from './Step4Client';
 import './step4.css';
@@ -16,6 +17,25 @@ export default function Step4() {
   useEffect(() => {
   fbq.event('ViewContent');
 }, []);
+
+const earlyLeadSent = useRef(false);
+
+const handleEarlyCTA = (e) => {
+  e.preventDefault();
+
+  // evita duplicar lead
+  if (earlyLeadSent.current) return;
+  earlyLeadSent.current = true;
+
+  // 🔥 LEAD
+  fbq.event('Lead');
+
+  // garante envio antes do redirect
+  setTimeout(() => {
+    window.location.href = 'https://plum-oyster-854808.hostingersite.com/';
+  }, 150);
+};
+
   return (
     <div className="step4-page-root"> {/* Mudei a classe principal */}
       <div className="step4-page-wrapper">
@@ -51,18 +71,21 @@ export default function Step4() {
             </div>
           </div>
 
-          {/* CTA IMEDIATO */}
-          <div className="step4-early-cta-container">
-            <a 
-              href="https://plum-oyster-854808.hostingersite.com/" 
-              className="step4-early-cta-button"
-            >
-              🔓 Ver Acesso Completo
-            </a>
-            <p className="step4-early-cta-subtext">
-              Clique para visualizar todas as funcionalidades disponíveis
-            </p>
-          </div>
+{/* CTA IMEDIATO */}
+<div className="step4-early-cta-container">
+  <a 
+    href="https://plum-oyster-854808.hostingersite.com/"
+    className="step4-early-cta-button"
+    onClick={handleEarlyCTA}
+  >
+    🔓 Ver Acesso Completo
+  </a>
+
+  <p className="step4-early-cta-subtext">
+    Clique para visualizar todas as funcionalidades disponíveis
+  </p>
+</div>
+
         </div>
 
         {/* Main Offer Card */}
